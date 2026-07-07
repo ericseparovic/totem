@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#101828" />
+  <title>Misión Contact Center</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" id="brandButton" role="button" tabindex="0" aria-label="Inicio">
+        <div class="brand-mark">CX</div>
+        <div>
+          <strong>Misión Contact Center</strong>
+          <span>Atendé la llamada</span>
+        </div>
+      </div>
+      <div class="status-pill" id="savedCount">0 participaciones</div>
+    </header>
+
+    <main id="app" class="app" aria-live="polite"></main>
+
+    <footer class="footer">
+      <span>Los datos se guardan únicamente en este dispositivo.</span>
+      <button class="admin-link" id="adminButton" type="button">Administración</button>
+    </footer>
+  </div>
+
+  <dialog id="adminDialog" class="admin-dialog">
+    <form method="dialog" class="admin-card" id="adminForm">
+      <div class="admin-header">
+        <div>
+          <p class="eyebrow">Panel local</p>
+          <h2>Administración</h2>
+        </div>
+        <button class="icon-button" value="cancel" aria-label="Cerrar">×</button>
+      </div>
+
+      <div id="pinSection">
+        <label class="field-label" for="adminPin">PIN de acceso</label>
+        <input id="adminPin" class="text-input" type="password" inputmode="numeric" maxlength="8" autocomplete="off" />
+        <p class="help-text">PIN inicial: 2026. Podés cambiarlo en <code>app.js</code>.</p>
+        <button class="primary-button full" id="unlockAdmin" type="button">Ingresar</button>
+        <p class="error-text" id="pinError" hidden>PIN incorrecto.</p>
+      </div>
+
+      <div id="adminContent" hidden>
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="admin-actions">
+          <button class="primary-button" id="exportCsv" type="button">Exportar CSV</button>
+          <button class="secondary-button" id="exportJson" type="button">Exportar respaldo JSON</button>
+          <button class="danger-button" id="clearData" type="button">Borrar participaciones</button>
+        </div>
+        <div class="records-wrap">
+          <table class="records-table">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Nombre</th>
+                <th>Resultado</th>
+              </tr>
+            </thead>
+            <tbody id="recordsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
